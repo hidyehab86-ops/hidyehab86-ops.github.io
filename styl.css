@@ -205,10 +205,3 @@ footer .social{margin:0}
 .eline{flex:0 1 120px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.6,0,.2,1)}
 .eyebrow.done .eline{transform:none}
 @keyframes eblink{50%{opacity:0}}
-
-/* Hero photo: dashed ring draws itself, then keeps travelling; light sweep over the photo */
-.ring.drawn{border:0}
-.ring.drawn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
-.arch::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.07) 46%,rgba(255,255,255,.26) 50%,rgba(255,255,255,.07) 54%,transparent 60%);transform:translateX(-100%);animation:shine 7s ease-in-out 3.5s infinite}
-@keyframes shine{0%{transform:translateX(-100%)}22%,100%{transform:translateX(100%)}}
-.calm .arch::after{display:none}

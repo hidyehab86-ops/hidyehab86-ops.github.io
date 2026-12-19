@@ -7,7 +7,7 @@
 <title>Haidy El_Banby | AI Mobile App Developer</title>
 <meta name="theme-color" content="#0B0B10">
 <meta property="og:title" content="Haidy El_Banby | AI Mobile App Developer">
-<meta property="og:description" content="AI student building smart mobile apps that solve real problems.">
+<meta property="og:description" content="AI mobile app developer building smart apps that solve real problems.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="me.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B10'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='800' text-anchor='middle' fill='%23C1121F' font-family='Arial'%3EH%3C/text%3E%3C/svg%3E">
@@ -18,7 +18,8 @@
 <link rel="stylesheet" href="styl.css">
 </head>
 <body>
-<div class="loader" id="loader"><span>Haidy</span></div>
+<div class="loader" id="loader"><span class="nm" id="ldName"></span><b id="ldNum">0</b><i class="ldbar" id="ldBar"></i></div>
+<div class="progress" id="prog"></div>
 <div class="glow" id="glow" aria-hidden="true"></div>
 
 <header id="top">
@@ -63,9 +64,9 @@
   <div class="about-photo"><img src="me.jpg" alt="Haidy smiling in a brown cardigan"></div>
   <div class="about-text">
     <h2>About me</h2>
-    <p>I'm an AI student at MTI University and a graduate of the AI mobile app development bootcamp at Creativa Hub Menoufia.</p>
+    <p>I build AI-powered mobile apps. My background is in AI at MTI University, and I'm a graduate of the AI mobile app development bootcamp at Creativa Hub Menoufia.</p>
     <p>I like turning an idea into something people can tap, from the first sketch to a working app. I'm always learning, and I build real projects to practise.</p>
-    <p class="facts">Based in Egypt. Graduating 2028.</p>
+    <p class="facts">Based in Egypt.</p>
   </div>
 </section>
 
@@ -73,23 +74,22 @@
   <h2>What I do</h2>
   <div class="cols">
     <div><i class="fa-solid fa-mobile-screen-button"></i><h3>Mobile app development</h3><p>Apps with clear flows for different kinds of users.</p></div>
-    <div><i class="fa-solid fa-brain"></i><h3>AI solutions</h3><p>Adding smart features to apps using what I study in AI.</p></div>
+    <div><i class="fa-solid fa-brain"></i><h3>AI solutions</h3><p>Adding smart features to apps using AI.</p></div>
     <div><i class="fa-solid fa-palette"></i><h3>UI/UX design</h3><p>Screens that are simple to read and easy to use.</p></div>
   </div>
 </section>
 
 <section class="skills" id="skills" aria-label="Skills">
   <div class="track">
-    <span>C++</span><span>SQL Server</span><span>C#</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Mobile apps</span><span>Artificial intelligence</span>
-    <span>C++</span><span>SQL Server</span><span>C#</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Mobile apps</span><span>Artificial intelligence</span>
+    <span>C++</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Mobile apps</span><span>Artificial intelligence</span>
+    <span>C++</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Mobile apps</span><span>Artificial intelligence</span>
   </div>
 </section>
 
 <section class="projects reveal" id="projects">
   <h2>Projects</h2>
   <ul>
-    <li><a href="#contact" data-project="city"><div><h3>Smart City Services Portal</h3><p>A mobile app where citizens request services, employees handle them and admins oversee everything.</p></div><span class="tags">Mobile app, 3 user roles</span></a></li>
-    <li><a href="#contact" data-project="parking"><div><h3>Smart Parking Model</h3><p>A small parking system with an Arduino, an LCD screen and an automatic servo gate.</p></div><span class="tags">Arduino, In progress</span></a></li>
+    <li><a href="#contact" data-project="city"><div><h3><img class="plogo" src="img/madinty-logo.png" alt="">Smart City Services Portal</h3><p>A mobile app where citizens request services, employees handle them and admins oversee everything.</p></div><span class="tags">Mobile app, 3 user roles</span></a></li>
     <li><a href="#contact" data-project="portfolio"><div><h3>Personal Portfolio</h3><p>The site you are looking at, built with plain HTML, CSS and JavaScript.</p></div><span class="tags">HTML, CSS, JavaScript</span></a></li>
   </ul>
 </section>
@@ -97,7 +97,7 @@
 <section class="education reveal" id="education">
   <h2>Education</h2>
   <div class="timeline">
-    <div><h3>MTI University</h3><p>Faculty of Computers &amp; Information &amp; AI, AI major</p><span>Graduating 2028</span></div>
+    <div><h3>MTI University</h3><p>Faculty of Computers &amp; Information &amp; AI, AI major</p></div>
     <div><h3>Creativa Hub Menoufia</h3><p>AI mobile app development bootcamp</p><span>Completed</span></div>
   </div>
 </section>
@@ -125,6 +125,20 @@
     <a href="#top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
   </div>
 </footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="m-box">
+    <button class="m-x" id="mClose" aria-label="Close">&times;</button>
+    <div class="phone"><img id="mImg" alt=""></div>
+    <div class="m-info">
+      <h3 id="mTitle"><img class="plogo" src="img/madinty-logo.png" alt="">Smart City Services Portal</h3>
+      <p>Madinty is a Flutter mobile app for city services in Arabic and English. Citizens report problems with photos and location, employees follow the requests assigned to them, and admins manage users and the whole system.</p>
+      <p class="m-cap" id="mCap" aria-live="polite"></p>
+      <div class="m-ctrl"><button id="mPrev" aria-label="Previous screen">&lsaquo;</button><span class="m-dots" id="mDots"></span><button id="mNext" aria-label="Next screen">&rsaquo;</button></div>
+      <a class="btn" id="mGit" href="#" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+    </div>
+  </div>
+</div>
 <script src="script.js"></script>
+<script src="anim.js"></script>
 </body>
 </html>

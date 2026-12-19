@@ -11,15 +11,12 @@ const CONFIG = {
   formEndpoint: "", // optional: Formspree link, e.g. "https://formspree.io/f/xxxxxxxx"
   projects: {       // link for each project (GitHub repo or live demo). Empty = not clickable
     city: "https://github.com/hidyehab86-ops/smart-city-services-app",
-    parking: "",
     portfolio: ""
   }
 };
 
 // Loading screen
-window.addEventListener("load", function () {
-  setTimeout(function () { document.getElementById("loader").classList.add("done"); }, 900);
-});
+// Loader is handled in anim.js
 
 // Header changes when you scroll
 const header = document.querySelector("header");
@@ -28,7 +25,7 @@ window.addEventListener("scroll", function () {
 });
 
 // Typing effect with changing roles
-const roles = ["AI Mobile App Developer", "UI/UX Designer", "AI Student"];
+const roles = ["AI Mobile App Developer", "UI/UX Designer", "AI Solutions Builder"];
 const typed = document.getElementById("typed");
 let roleIndex = 0, charIndex = 0, deleting = false;
 function type() {
@@ -47,16 +44,7 @@ const observer = new IntersectionObserver(function (entries) {
 }, { threshold: 0.15 });
 document.querySelectorAll(".reveal").forEach(function (el) { observer.observe(el); });
 
-// Highlight the current section in the menu
-const links = document.querySelectorAll("nav a");
-const spy = new IntersectionObserver(function (entries) {
-  entries.forEach(function (e) {
-    if (e.isIntersecting) {
-      links.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id); });
-    }
-  });
-}, { rootMargin: "-45% 0px -50% 0px" });
-document.querySelectorAll("main section[id]").forEach(function (s) { spy.observe(s); });
+// Menu highlight and anchor scrolling are handled in anim.js (needed for the curtain effect)
 
 // Red glow that follows the mouse
 const glow = document.getElementById("glow");

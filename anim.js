@@ -119,39 +119,3 @@ if (fine && !calm) {
     io.observe(sec);
   });
 })();
-
-// 11. Hero ring: the dashed red line draws itself around the arch, then its dashes keep travelling slowly
-(function () {
-  const ring = $(".hero-photo .ring"); if (!ring) return;
-  const NS = "http://www.w3.org/2000/svg";
-  let started = false, drawn = false, anims = [];
-  function build() {
-    const W = ring.offsetWidth, H = ring.offsetHeight; if (!W || !H) return;
-    anims.forEach(function (a) { a.cancel(); }); anims = [];
-    const f = Math.min(W / 1998, H / 1033), rb = 34 * f, rt = (W - 2) / 2, cx = W / 2;
-    const d = "M" + cx + ",1 A" + rt + "," + rt + " 0 0 1 " + (W - 1) + "," + (rt + 1) +
-      " L" + (W - 1) + "," + (H - 1 - rb) + " A" + rb + "," + rb + " 0 0 1 " + (W - 1 - rb) + "," + (H - 1) +
-      " L" + (1 + rb) + "," + (H - 1) + " A" + rb + "," + rb + " 0 0 1 1," + (H - 1 - rb) +
-      " L1," + (rt + 1) + " A" + rt + "," + rt + " 0 0 1 " + cx + ",1";
-    ring.classList.add("drawn"); ring.innerHTML = "";
-    const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("aria-hidden", "true");
-    const mk = function (tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
-    const tmp = mk("path", { d: d }, svg); svg.style.visibility = "hidden"; ring.appendChild(svg);
-    const L = tmp.getTotalLength(); svg.removeChild(tmp); svg.style.visibility = "";
-    const n = Math.max(1, Math.round(L / 15)), unit = L / n;
-    const mask = mk("mask", { id: "ringMask", maskUnits: "userSpaceOnUse", x: -10, y: -10, width: W + 20, height: H + 20 }, svg);
-    const reveal = mk("path", { d: d, fill: "none", stroke: "#fff", "stroke-width": 8, "stroke-dasharray": L, "stroke-dashoffset": drawn ? 0 : L }, mask);
-    const dashed = mk("path", { d: d, fill: "none", stroke: "#C1121F", "stroke-width": 2, "stroke-dasharray": (unit * .53) + " " + (unit * .47), mask: "url(#ringMask)" }, svg);
-    if (calm) { reveal.setAttribute("stroke-dashoffset", 0); return; }
-    function march() { anims.push(dashed.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -unit * 10 }], { duration: 14000, iterations: Infinity, easing: "linear" })); }
-    if (drawn) { march(); return; }
-    if (!started) return;
-    const a = reveal.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 2600, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
-    anims.push(a); a.onfinish = function () { drawn = true; reveal.setAttribute("stroke-dashoffset", 0); march(); };
-  }
-  function start() { if (started) return; started = true; build(); }
-  build();
-  if (document.body.classList.contains("ready")) start();
-  else new MutationObserver(function (m, o) { if (document.body.classList.contains("ready")) { o.disconnect(); setTimeout(start, 400); } }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  let rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (started) build(); }, 200); });
-})();
